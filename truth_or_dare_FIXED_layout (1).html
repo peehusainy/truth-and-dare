@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Truth or Dare</title>
+
+    <style>
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+       body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 100px;
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.45), transparent 25%),
+        radial-gradient(circle at 85% 75%, rgba(255,255,255,0.35), transparent 25%),
+        linear-gradient(135deg, #c7b8ff, #f7b6d2, #a8e6ff);
+
+    min-height: 100vh;
+}
+
+       h1 {
+    font-size: 50px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    color: white;
+
+    text-shadow:
+        0 4px 0 #5b4b8a,
+        0 7px 15px rgba(0,0,0,0.25);
+
+    margin-bottom: 30px;
+}
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        button {
+            width: 220px;
+            height: 58px;
+
+            padding: 12px 20px;
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+            font-size: 17px;
+            font-weight: bold;
+
+            border: none;
+            border-radius: 15px;
+
+            background: white;
+            color: #5b4b8a;
+
+            cursor: pointer;
+
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 18px rgba(0,0,0,0.25);
+}
+
+button:active {
+    transform: translateY(2px) scale(0.97);
+    box-shadow: 0 3px 7px rgba(0,0,0,0.18);
+}
+        /* =========================
+           FAMILY / FRIENDS
+        ========================= */
+
+        #playerType,
+        #choice {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            gap: 18px;
+        }
+
+
+        /* =========================
+           TRUTH / DARE CATEGORIES
+        ========================= */
+
+        #truthCategories,
+        #dareCategories {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 18px 20px;
+
+            width: 90%;
+            max-width: 500px;
+
+            margin: 20px auto;
+        }
+
+
+        /* Category heading */
+
+        #truthCategories p,
+        #dareCategories p {
+
+            grid-column: 1 / 3;
+
+            margin: 0 0 5px 0;
+        }
+
+
+        /* Category buttons */
+
+        #truthCategories button,
+        #dareCategories button {
+
+            width: 100%;
+        }
+
+
+        /* Phone button in the middle */
+
+        #truthCategories button:last-child,
+        #dareCategories button:last-child {
+
+            grid-column: 1 / 3;
+
+            width: 220px;
+
+            justify-self: center;
+        }
+
+
+        /* =========================
+           DIFFICULTY
+        ========================= */
+
+        #difficulty {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 20px;
+
+            margin: 20px auto;
+        }
+
+        #difficulty p {
+
+            margin: 0 0 5px 0;
+        }
+
+        #difficulty button {
+
+            width: 220px;
+        }
+
+
+        /* =========================
+           RESULT
+        ========================= */
+
+        #result {
+
+            text-align: center;
+        }
+
+        #question {
+
+            max-width: 700px;
+
+            margin: 30px auto;
+
+            padding: 20px;
+
+            font-size: 24px;
+            line-height: 1.5;
+
+            color: #4b3f72;
+
+            background: rgba(255, 255, 255, 0.7);
+
+            border-radius: 18px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding-top: 40px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            p {
+                font-size: 18px;
+            }
+
+
+            /* Categories */
+
+            #truthCategories,
+            #dareCategories {
+
+                width: 94%;
+
+                gap: 16px 12px;
+            }
+
+            #truthCategories button,
+            #dareCategories button {
+
+                width: 100%;
+
+                height: 55px;
+
+                font-size: 15px;
+            }
+
+            #truthCategories button:last-child,
+            #dareCategories button:last-child {
+
+                width: 200px;
+            }
+
+
+            /* Difficulty */
+
+            #difficulty {
+
+                gap: 18px;
+            }
+
+            #difficulty button {
+
+                width: 220px;
+
+                height: 55px;
+            }
+
+
+            /* Question */
+
+            #question {
+
+                font-size: 20px;
+
+                margin: 25px 10px;
+
+                padding: 18px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <h1>Truth or Dare</h1>
+
+
+    <!-- =================================
+         STEP 1
+    ================================== -->
+
+    <div id="playerType">
+
+        <p>Who are you playing with?</p>
+
+        <button onclick="choosePlayers('family')">
+            👨‍👩‍👧 Family
+        </button>
+
+        <button onclick="choosePlayers('friends')">
+            🧑‍🤝‍🧑 Friends
+        </button>
+
+    </div>
+
+
+    <!-- =================================
+         STEP 2
+    ================================== -->
+
+    <div id="choice" style="display: none;">
+
+        <p>What do you choose?</p>
+
+        <button onclick="chooseMode('truth')">
+            TRUTH
+        </button>
+
+        <button onclick="chooseMode('dare')">
+            DARE
+        </button>
+
+    </div>
+
+
+    <!-- =================================
+         STEP 3 TRUTH
+    ================================== -->
+
+    <div id="truthCategories" style="display: none;">
+
+        <p>Choose a truth category:</p>
+
+        <button onclick="chooseCategory('funny')">
+            Funny
+        </button>
+
+        <button onclick="chooseCategory('personal')">
+            Personal
+        </button>
+
+        <button onclick="chooseCategory('deep')">
+            Deep
+        </button>
+
+        <button onclick="chooseCategory('embarrassing')">
+            Embarrassing
+        </button>
+
+        <button onclick="chooseCategory('phone')">
+             Phone
+        </button>
+
+    </div>
+
+
+    <!-- =================================
+         STEP 3 DARE
+    ================================== -->
+
+    <div id="dareCategories" style="display: none;">
+
+        <p>Choose a dare category:</p>
+
+        <button onclick="chooseCategory('funny')">
+            Funny
+        </button>
+
+        <button onclick="chooseCategory('acting')">
+            Acting
+        </button>
+
+        <button onclick="chooseCategory('creative')">
+            Creative
+        </button>
+
+        <button onclick="chooseCategory('physical')">
+            Physical
+        </button>
+
+        <button onclick="chooseCategory('phone')">
+            📱 Phone
+        </button>
+
+    </div>
+
+
+    <!-- =================================
+         STEP 4 DIFFICULTY
+    ================================== -->
+
+    <div id="difficulty" style="display: none;">
+
+        <p>Choose your difficulty:</p>
+
+        <button onclick="chooseDifficulty('easy')">
+            🟢 Easy
+        </button>
+
+        <button onclick="chooseDifficulty('medium')">
+            🟡 Medium
+        </button>
+
+        <button onclick="chooseDifficulty('hard')">
+            🔴 Hard
+        </button>
+
+    </div>
+
+
+    <!-- =================================
+         RESULT
+    ================================== -->
+
+    <div id="result" style="display: none;">
+
+        <p id="question"></p>
+
+        <button onclick="playAgain()">
+            🔄 Play Again
+        </button>
+
+    </div>
+
+
+    <script>
+
+let playerType = "";
+let gameMode = "";
+let category = "";
+let difficulty = "";
+
+
+/* =========================
+   QUESTIONS
+========================= */
+
+const questions = {
+
+    friends: {
+
+        truth: {
+
+            funny: {
+                easy: [
+    "What's the funniest thing you've done by accident?",
+    "What's the weirdest food combination you actually like?",
+    "What's the weirdest thing you've ever eaten?",
+    "What's your most useless talent?",
+    "What's the funniest nickname you've ever had?",
+    "What's the funniest thing you've ever said without realizing everyone could hear you?",
+    "What's the funniest excuse you've ever made?",
+    "What's the funniest thing you've ever seen someone do at school?",
+    "What's the weirdest thing you believed when you were little?",
+    "What's the funniest misunderstanding you've ever had?",
+    "What's the funniest face you make when you're confused?",
+    "What's the funniest thing you've ever done while trying to look cool?",
+    "What's the funniest autocorrect mistake you've made?",
+    "What's the funniest thing you've ever laughed at for no reason?",
+    "What's the weirdest habit you have?",
+    "What's the funniest thing you've ever named?",
+    "What's the most random thing you've ever searched online?",
+    "What's the funniest thing that has happened during a sleepover?",
+    "What's the most ridiculous thing you've ever been scared of?",
+    "What's the funniest joke you've heard recently?"
+],
+
+               medium: [
+    "What's the most awkward thing that happened to you in front of your friends?",
+    "What's the weirdest excuse you've ever given for being late?",
+    "What's the most ridiculous thing you've ever argued about?",
+    "What's the funniest lie you've told to get out of doing something?",
+    "What's the most dramatic reaction you've ever had to something really small?",
+    "What's the funniest thing you've done because you thought nobody was watching?",
+    "What's the weirdest thing you do when you're home alone?",
+    "What's the funniest misunderstanding you've had with a friend?",
+    "What's the most embarrassing song you secretly enjoy?",
+    "What's the funniest thing you've ever accidentally sent to the wrong person?",
+    "What's the strangest thing you've ever done because you were bored?",
+    "What's the funniest reaction you've ever had to a surprise?",
+    "What's the weirdest trend you've ever followed?",
+    "What's the funniest thing you've ever blamed on someone else?",
+    "What's the most ridiculous reason you've ever gotten into trouble?",
+    "What's the funniest thing you've seen happen in a classroom?",
+    "What's the weirdest thing you've ever done during a dare?",
+    "What's the funniest nickname you've given someone?",
+    "What's the most ridiculous thing you've ever believed was true?",
+    "What's the funniest thing your friend has done that you still remember?"
+],
+              hard: [
+    "What's a really embarrassing moment you can laugh about now?",
+    "What's the most ridiculous thing you've done to impress someone?",
+    "What's the weirdest thing you've done that nobody noticed?",
+    "What's the most chaotic thing that's ever happened at a party or gathering?",
+    "What's the most ridiculous excuse you've ever actually gotten away with?",
+    "What's the weirdest thing you've done for attention?",
+    "What's the most dramatic thing you've done over something completely minor?",
+    "What's the funniest secret talent you have that almost nobody knows about?",
+    "What's the most ridiculous misunderstanding you've ever been involved in?",
+    "What's the funniest thing you've done because you misunderstood a situation?",
+    "What's the strangest conversation you've ever accidentally overheard?",
+    "What's the most ridiculous thing you've ever done because of peer pressure?",
+    "What's the funniest thing you've ever done while trying not to laugh?",
+    "What's the most embarrassing mistake you've made in front of a group?",
+    "What's the weirdest rabbit hole you've ever gone down online?",
+    "What's the funniest thing you've ever done while pretending to be serious?",
+    "What's the most ridiculous thing you've ever gotten competitive about?",
+    "What's the funniest story your friends could tell about you?",
+    "What's the most unexpected thing that has ever made you laugh?",
+    "What's a completely random thing that instantly makes you laugh?"
+]
+            },
+
+            personal: {
+            easy : [   "What's something you're secretly really good at?",
+"What's your biggest pet peeve?",
+"What's one thing you wish you could do instantly?",
+"What's something you could never get bored of?",
+"What's your favorite thing about your best friend?",
+"What's one thing that always cheers you up?",
+"What's the most spontaneous thing you've ever done?",
+"What's something you're obsessed with right now?",
+"What's one thing you wish you were better at?",
+"What's your most used emoji?",
+"What's something you would love to experience someday?",
+"What's one thing you would buy if you suddenly got some extra money?",
+"What's your favorite memory with your friends?",
+"What's something people are usually surprised to learn about you?",
+"What's one rule you wish you could change?",
+"What's your biggest pet peeve in a friend?",
+"What's something you wish you had started doing earlier?",
+"What's one thing you would never give up?",
+"What's something that instantly makes you laugh?",
+"What's one thing you're looking forward to?"
+           ],
+                medium: [
+                    "What's a secret talent you don't usually tell people about?",
+"What's something you've done that your friends would never expect?",
+"What's the biggest misunderstanding people have about you?",
+"Have you ever regretted trusting someone?",
+"What's something you wish you could say to someone but haven't?",
+"Have you ever judged someone and then completely changed your opinion?",
+"What's something you pretend not to care about but actually do?",
+"What's the weirdest compliment you've ever received?",
+"Have you ever kept a secret from your best friend?",
+"What's something you've done just because your friends dared you?",
+"What's one thing you'd change about your school if you could?",
+"What's the most difficult decision you've had to make recently?",
+"What's something you wish people asked you about more often?",
+"Have you ever been jealous of a friend's achievement?",
+"What's something you would never post on social media?",
+"What's one opinion you have that most of your friends disagree with?",
+"What's something you've changed your mind about recently?",
+"What's the nicest thing a friend has ever done for you?",
+"What's something you wish you could redo?",
+"What's one thing you want to accomplish before you finish school?"
+                ],
+
+                hard: [
+                  "What's a secret you've kept for a really long time?",
+"What's something about yourself you're still trying to figure out?",
+"Have you ever pretended to like something just because your friends liked it?",
+"What's a friendship you wish you could repair?",
+"What's something you've never had the courage to say to someone?",
+"Have you ever regretted ending a friendship?",
+"What's something you wish your friends understood about you?",
+"What's the hardest thing you've had to admit to yourself?",
+"Have you ever felt left out but pretended you were fine?",
+"What's something you wish you could change about the way you handle arguments?",
+"What's a decision you made that changed your life?",
+"What's something you've learned from a friendship that ended?",
+"What's one thing you would tell your younger self?",
+"What's something you're afraid people might misunderstand about you?",
+"What's a mistake you don't want to repeat?",
+"What's something you care about much more than people realize?",
+"What's one thing you wish you could be more confident about?",
+"What's something you've never told your friends because you were embarrassed?",
+"What's one thing you hope never changes about you?",
+"What's something about your future that you're genuinely curious about?"
+                ]
+            },
+
+            deep: {
+               easy: [
+    "What makes you happiest?",
+    "What is something you really value in a friendship?",
+    "What's something you've learned about yourself recently?",
+    "What's one thing you're grateful for?",
+    "Who has had a positive influence on your life?",
+    "What's a piece of advice you'll never forget?",
+    "What does happiness mean to you?",
+    "What's something you're looking forward to?",
+    "What's one thing you hope people remember about you?",
+    "What makes someone a really good friend?",
+    "What's one thing you want to learn before you grow up?",
+    "What's a small thing that can completely change your mood?",
+    "What is something you think everyone should experience once?",
+    "What is one quality you admire in other people?",
+    "What's something you want to get better at?",
+    "What does a perfect day look like to you?",
+    "What's one thing you couldn't imagine your life without?",
+    "What is something that always motivates you?",
+    "What's one dream you would love to achieve?",
+    "What is something you're excited about in the future?"
+],
+medium: [
+    "What is one thing you want to improve about yourself?",
+    "What does success mean to you?",
+    "What is something you used to believe but don't anymore?",
+    "What's one lesson you've learned from a friendship?",
+    "What is something people often misunderstand about you?",
+    "What's something you wish you could change about yourself?",
+    "What matters more to you: being successful or being happy?",
+    "What's something you've learned from making a mistake?",
+    "What kind of person do you want to become?",
+    "What's something you wish people talked about more?",
+    "What is one thing you think makes life meaningful?",
+    "What's something you would never want to lose?",
+    "What is one decision you're glad you made?",
+    "What's something you think you've become better at as you've grown up?",
+    "What does being a good friend mean to you?",
+    "What's one thing you want your future self to thank you for?",
+    "What is something you think is underrated in life?",
+    "What's one thing you would change about the world?",
+    "What do you think makes someone truly confident?",
+    "What's something you've learned from someone younger than you?"
+],
+hard: [
+    "What is one lesson you wish you had learned earlier?",
+    "What's something about yourself that took you a long time to accept?",
+    "What's a decision that changed the way you see life?",
+    "What's something you're afraid of losing?",
+    "What's a mistake that changed you?",
+    "What's something you wish you could tell your younger self?",
+    "What is something you struggle to explain about yourself?",
+    "What's one belief you strongly hold and why?",
+    "What's something you want to change about your future?",
+    "What's something you've learned from a difficult friendship?",
+    "What is something you wish you had done differently?",
+    "What's one thing you don't want to become?",
+    "What do you think is more important: being understood or being accepted?",
+    "What's something you sometimes overthink?",
+    "What's one thing you hope your future self is proud of?",
+    "What is something you've realized about growing up?",
+    "What's something you care about deeply but rarely talk about?",
+    "What kind of person do you never want to become?",
+    "What's one truth about life you've learned recently?",
+    "If you could know one thing about your future, what would you want to know?"
+]
+            },
+
+            embarrassing: {
+               easy: [
+    "Have you ever called someone by the wrong name?",
+    "Have you ever waved at someone who wasn't waving at you?",
+    "Have you ever walked into the wrong classroom?",
+    "Have you ever tripped in front of a group of people?",
+    "Have you ever forgotten someone's name right after meeting them?",
+    "Have you ever laughed at the wrong moment?",
+    "Have you ever worn something inside out without noticing?",
+    "Have you ever accidentally said something out loud that you meant to say in your head?",
+    "Have you ever forgotten your homework at home?",
+    "Have you ever sent a message to the wrong person?",
+    "Have you ever answered a question in class completely wrong with confidence?",
+    "Have you ever walked into a room and forgotten why you went there?",
+    "Have you ever started talking before realizing nobody was listening?",
+    "Have you ever gotten someone's birthday completely wrong?",
+    "Have you ever forgotten what you were saying in the middle of a story?",
+    "Have you ever laughed because everyone else was laughing even though you didn't know why?",
+    "Have you ever accidentally interrupted someone?",
+    "Have you ever called a teacher 'Mom' or 'Dad'?",
+    "Have you ever had your phone ring at the worst possible moment?",
+    "Have you ever forgotten something really obvious?"
+],
+
+               medium: [
+    "What's your most awkward school moment?",
+    "What's the funniest mistake you've made in front of other people?",
+    "Have you ever embarrassed yourself while trying to impress someone?",
+    "Have you ever accidentally sent a private message to a group chat?",
+    "Have you ever said something and immediately wished you could take it back?",
+    "Have you ever been caught talking to yourself?",
+    "Have you ever misunderstood a teacher's question and given a completely unrelated answer?",
+    "Have you ever confidently walked in the wrong direction?",
+    "Have you ever laughed so hard that you couldn't explain what was funny?",
+    "Have you ever forgotten someone's name while talking directly to them?",
+    "Have you ever accidentally revealed a surprise?",
+    "Have you ever practiced a conversation before actually having it?",
+    "Have you ever pretended to understand something when you had no idea what was happening?",
+    "Have you ever been caught doing something silly by someone you didn't expect?",
+    "Have you ever made a typo that completely changed the meaning of your message?",
+    "Have you ever had an embarrassing autocorrect moment?",
+    "Have you ever fallen asleep somewhere you weren't supposed to?",
+    "Have you ever accidentally worn the same outfit as someone?",
+    "Have you ever misunderstood what someone said and responded completely wrong?",
+    "Have you ever tried to act normal after doing something extremely awkward?"
+],
+
+                hard: [
+    "What's an embarrassing moment you still remember clearly?",
+    "What's the most awkward misunderstanding you've experienced?",
+    "What's the most embarrassing thing you've done in front of your friends?",
+    "Have you ever embarrassed yourself in front of someone you really wanted to impress?",
+    "What's the most awkward conversation you've ever had?",
+    "Have you ever been caught doing something you thought nobody saw?",
+    "What's the most embarrassing mistake you've made at school?",
+    "Have you ever completely misunderstood a situation and only realized later?",
+    "What's the longest you've pretended to know what was going on when you didn't?",
+    "Have you ever accidentally exposed your own secret?",
+    "What's the most awkward thing you've ever said to someone?",
+    "Have you ever tried to recover from an embarrassing moment and somehow made it worse?",
+    "What's the most embarrassing thing you've done because you were nervous?",
+    "Have you ever forgotten someone's name at a really important moment?",
+    "What's the funniest embarrassing story your friends could tell about you?",
+    "Have you ever accidentally made a situation much more awkward?",
+    "What's an embarrassing moment that you can laugh about now?",
+    "Have you ever been caught practicing something when you thought you were alone?",
+    "What's the most awkward misunderstanding you've had with a friend?",
+    "What's one embarrassing moment you'd erase from your memory if you could?"
+]
+            },
+
+            phone: {
+
+    easy: [
+        "What's your most-used app?",
+        "What's your most-used emoji?",
+        "What's the last photo you took?",
+        "What's your phone wallpaper?",
+        "Which app could you never delete?",
+        "What's the longest you've gone without checking your phone?",
+        "What's your most-used social media app?",
+        "What's the funniest photo in your gallery?",
+        "What's the weirdest notification you've received?",
+        "What's your favorite thing to do on your phone?"
+    ],
+
+    medium: [
+        "Have you ever accidentally sent a message to the wrong person?",
+        "What's the funniest autocorrect mistake you've made?",
+        "Have you ever left someone on 'seen' on purpose?",
+        "What's the weirdest thing you've ever searched online?",
+        "What's the most embarrassing photo in your gallery?",
+        "Have you ever deleted a message because you immediately regretted sending it?",
+        "What's the longest you've been scrolling without realizing the time?",
+        "Have you ever taken a screenshot of something you probably shouldn't have? 👀",
+        "What's the strangest name you've saved someone under?",
+        "Have you ever pretended your phone was dead to avoid replying?"
+    ],
+
+    hard: [
+        "What's the most embarrassing thing you've ever searched?",
+        "What's one app you secretly spend WAY too much time on?",
+        "What's the most embarrassing message you've ever sent?",
+        "Have you ever scrolled through someone's public profile way too far back? 😭",
+        "What's the weirdest screenshot currently on your phone?",
+        "What's the most random thing you've saved in your notes?",
+        "Have you ever accidentally liked an old post while scrolling?",
+        "What's the funniest thing you've seen in a group chat?",
+        "What's one phone habit you know you should probably change?",
+        "If you had to show everyone one completely harmless photo from your gallery, which one would you choose?"
+    ]
+
+}
+
+        },
+
+
+        dare: {
+
+           funny: {
+
+    easy: [
+        "Make your funniest face for 10 seconds.",
+        "Talk like a robot for 30 seconds.",
+        "Walk like a penguin for 20 seconds.",
+        "Pretend you're a sleepy teacher for 30 seconds.",
+        "Laugh like a cartoon villain for 15 seconds.",
+        "Talk in a super dramatic voice for 30 seconds.",
+        "Pretend the floor is lava for 20 seconds.",
+        "Act like a chicken for 20 seconds.",
+        "Do your best fake sneeze.",
+        "Say the alphabet backwards as far as you can.",
+        "Pretend you're a famous chef cooking an invisible meal.",
+        "Walk around like a dinosaur for 20 seconds.",
+        "Speak like a news reporter about something completely boring.",
+        "Pretend you're stuck in slow motion for 20 seconds.",
+        "Make up a silly dance and perform it for 15 seconds.",
+        "Pretend you're a cat that just saw something shocking.",
+        "Try to make someone laugh using only facial expressions.",
+        "Pretend you're a superhero who has the most useless superpower.",
+        "Say 'I love potatoes' in five different emotions.",
+        "Act like you're receiving an award for the most ridiculous achievement."
+    ],
+
+    medium: [
+        "Act like a news reporter covering a very boring event for one minute.",
+        "Try to make everyone laugh without saying a single word.",
+        "Pretend you're a celebrity being interviewed about your breakfast.",
+        "Give a dramatic speech about why socks are important.",
+        "Act like a teacher who has completely forgotten what they're teaching.",
+        "Pretend you're a waiter serving invisible food to everyone.",
+        "Create a ridiculous advertisement for a random object nearby.",
+        "Talk like a robot while answering three questions.",
+        "Pretend you're auditioning for the world's strangest talent show.",
+        "Act like your chair is your best friend and introduce it to everyone.",
+        "Give a serious motivational speech about getting out of bed.",
+        "Pretend you're a weather reporter predicting extremely silly weather.",
+        "Act like a detective investigating who stole an imaginary cookie.",
+        "Pretend you're a tour guide showing everyone around an ordinary room.",
+        "Make up a ridiculous excuse for being 500 years late.",
+        "Act like you're arguing with an invisible person about pizza.",
+        "Pretend you're a dramatic movie villain explaining your evil plan.",
+        "Give a royal speech about something completely ordinary.",
+        "Pretend you're a famous singer who forgot all the lyrics.",
+        "Act like you're hosting the world's weirdest game show."
+    ],
+
+    hard: [
+        "Create a 30-second dramatic performance about a random object.",
+        "Pretend you're a movie villain and give a dramatic speech about losing your snacks.",
+        "Act out an entire mini movie using only sounds and actions.",
+        "Create a ridiculous story using three random objects around you.",
+        "Pretend you're a celebrity giving an acceptance speech for winning 'Best Napper'.",
+        "Act like you're trapped inside a video game for one minute.",
+        "Create a fake breaking-news story about something happening in the room.",
+        "Pretend you're a superhero whose only power is finding lost socks.",
+        "Perform a dramatic slow-motion scene about dropping something harmless.",
+        "Act like you're auditioning for five completely different characters.",
+        "Create a fake cooking show using objects instead of food.",
+        "Pretend you're an alien trying to understand how humans use a spoon.",
+        "Give a serious courtroom argument defending an imaginary banana.",
+        "Act out a dramatic breakup between two imaginary objects.",
+        "Create a ridiculous motivational speech about homework.",
+        "Pretend you're the world's worst magician and perform three fake tricks.",
+        "Act like you're in a horror movie but the 'monster' is a pillow.",
+        "Create a one-minute comedy scene with another player.",
+        "Pretend you're a news reporter interviewing an imaginary celebrity.",
+        "Make up and perform a completely ridiculous commercial for a random object."
+    ]
+
+},
+
+           acting: {
+
+    easy: [
+        "Pretend to be a sleepy teacher for 20 seconds.",
+        "Act like a robot for 30 seconds.",
+        "Pretend you're a news reporter reporting from the kitchen.",
+        "Act like a cat that just saw something scary.",
+        "Pretend you're a superhero who forgot their powers.",
+        "Act like you're walking on the moon.",
+        "Pretend you're a very dramatic actor in a soap opera.",
+        "Act like a confused tourist who can't find the bathroom.",
+        "Pretend you're a chef whose food went completely wrong.",
+        "Act like a strict teacher catching someone talking.",
+        "Pretend you're a famous singer performing to a huge crowd.",
+        "Act like a baby who doesn't want to go to sleep.",
+        "Pretend you're a detective solving a very silly mystery.",
+        "Act like a waiter serving an extremely difficult customer.",
+        "Pretend you're a weather reporter during the world's most boring weather.",
+        "Act like a superhero giving a serious speech about snacks.",
+        "Pretend you're a dog waiting for its owner to come home.",
+        "Act like you're stuck inside an invisible box.",
+        "Pretend you're a magician whose trick went wrong.",
+        "Act like a news anchor announcing that homework has been cancelled."
+    ],
+
+    medium: [
+        "Act out a dramatic argument between a spoon and a fork.",
+        "Pretend you're accepting an award for being the funniest person alive.",
+        "Act like a celebrity being interviewed about your daily routine.",
+        "Pretend you're a villain explaining your completely ridiculous evil plan.",
+        "Act like a teacher trying to control the world's noisiest classroom.",
+        "Pretend you're a detective questioning a chair.",
+        "Act like a sports commentator describing someone simply walking.",
+        "Pretend you're a famous chef reviewing a glass of water.",
+        "Act like an alien who has just arrived on Earth.",
+        "Pretend you're a dramatic movie character who lost their favorite snack.",
+        "Act like you're giving a motivational speech to a potato.",
+        "Pretend you're a king or queen announcing a ridiculous new law.",
+        "Act like a salesperson trying to sell a completely useless object.",
+        "Pretend you're a news reporter covering a missing sock.",
+        "Act like a celebrity trying to escape imaginary paparazzi.",
+        "Pretend you're a strict principal giving a speech about something silly.",
+        "Act like you're auditioning for the world's most dramatic movie.",
+        "Pretend you're a spy who has just discovered a shocking secret.",
+        "Act like you're a famous influencer reviewing a random object.",
+        "Pretend you're a movie director giving ridiculous instructions to your actors."
+    ],
+
+    hard: [
+        "Create a 30-second dramatic scene using three random objects.",
+        "Act out an entire argument between two imaginary characters.",
+        "Pretend you're the main character in a dramatic movie and perform a scene.",
+        "Create a fake movie trailer about your normal school day.",
+        "Act like five different characters having a conversation with each other.",
+        "Pretend you're a detective solving the mystery of a missing pencil.",
+        "Perform a dramatic courtroom scene where a snack is on trial.",
+        "Act out a breakup between two imaginary objects.",
+        "Pretend you're an alien trying to explain Earth to your planet.",
+        "Create a dramatic scene where your shoe becomes your best friend.",
+        "Act like you're giving an emotional award speech for winning 'Best Sleeper.'",
+        "Pretend you're a villain who suddenly decides to become a hero.",
+        "Perform a dramatic scene where someone discovers that their homework disappeared.",
+        "Act out a full news report about something completely ordinary.",
+        "Pretend you're trapped in a video game and must complete a ridiculous mission.",
+        "Create a dramatic scene involving a detective, a chef and a superhero.",
+        "Act like you're auditioning for three completely different movie roles.",
+        "Perform a serious motivational speech about why everyone needs more snacks.",
+        "Create a 1-minute imaginary movie scene using only dialogue and expressions.",
+        "Act out the most dramatic scene you can about losing a pencil."
+    ]
+
+},
+
+           creative: {
+
+    easy: [
+        "Draw something using your non-dominant hand.",
+        "Give a random object a hilarious new name.",
+        "Invent a new superhero and give them a superpower.",
+        "Draw a funny face without lifting your pen.",
+        "Make up a 3-line story about a banana.",
+        "Create a new emoji and explain what it means.",
+        "Invent a ridiculous new holiday.",
+        "Draw your dream bedroom in 30 seconds.",
+        "Make up a funny slogan for your school.",
+        "Create a new name for the person sitting next to you.",
+        "Draw an animal that doesn't exist.",
+        "Invent a new ice-cream flavour.",
+        "Make up a funny nickname for yourself.",
+        "Create a new sport and explain one rule.",
+        "Draw a monster using only shapes.",
+        "Make up a fictional country and name its capital.",
+        "Invent a gadget that would make school easier.",
+        "Create a funny poem about homework.",
+        "Draw a self-portrait without looking at the paper.",
+        "Make up a silly song about your favourite food."
+    ],
+
+    medium: [
+        "Create a short story using three random objects around you.",
+        "Invent a superhero whose power is completely useless.",
+        "Make an advertisement for a completely ordinary object.",
+        "Create a new app and explain what it does.",
+        "Write a 5-line story where the ending is completely unexpected.",
+        "Invent a new school subject and explain what students would learn.",
+        "Create a fictional restaurant and design its most ridiculous dish.",
+        "Draw a map of an imaginary world.",
+        "Invent a new board game and explain how to play it.",
+        "Create a character who has three unusual habits.",
+        "Make up a fictional celebrity and describe what they're famous for.",
+        "Create a funny warning label for a normal household object.",
+        "Invent a machine that solves a silly everyday problem.",
+        "Write a mini movie plot using the words 'banana', 'robot' and 'school'.",
+        "Design a ridiculous theme park and name three rides.",
+        "Create a fictional animal by combining three real animals.",
+        "Make up a new language and teach everyone three words.",
+        "Invent a completely useless invention and explain why people should buy it.",
+        "Create a fictional mystery and give everyone one clue.",
+        "Design a new school uniform that has one completely ridiculous feature."
+    ],
+
+    hard: [
+        "Create a 1-minute story using five random objects.",
+        "Invent an entire fictional world with a name, rules and characters.",
+        "Create a superhero team with three heroes and explain their powers.",
+        "Write and perform a 30-second advertisement for an imaginary product.",
+        "Create a short story where the villain turns out to be the hero.",
+        "Invent a new game that can be played without any equipment.",
+        "Create a fictional movie with a title, characters and plot.",
+        "Design an imaginary theme park and describe five attractions.",
+        "Create a comic story with at least three characters.",
+        "Invent a completely new festival and explain how people celebrate it.",
+        "Create a fictional school with five unusual rules.",
+        "Write a story where every sentence starts with a different letter.",
+        "Invent a new planet and describe its people, animals and environment.",
+        "Create a fictional detective mystery and reveal the solution at the end.",
+        "Make up a new superhero whose biggest weakness is something hilarious.",
+        "Create a 1-minute story where an ordinary object becomes the main character.",
+        "Invent a new invention and give a 30-second pitch convincing everyone to buy it.",
+        "Create a fictional kingdom with a ruler, a strange law and a national food.",
+        "Write a mini adventure story where the players become the characters.",
+        "Create a completely imaginary game show and explain its rules and prize."
+    ]
+
+},
+           phone: {
+
+    easy: [
+        "Send your best friend a random funny emoji.",
+        "Send someone you know a message saying 'Guess what?' and then say 'I forgot.'",
+        "Take a funny selfie.",
+        "Take a picture of something nearby and give it a ridiculous caption.",
+        "Type your name using only emojis.",
+        "Send a voice message saying 'I have an important announcement' and then say something silly.",
+        "Change your wallpaper to a funny picture for 5 minutes.",
+        "Take a selfie using the funniest camera effect you can find.",
+        "Send a friend a GIF that describes your mood.",
+        "Type a sentence using only emojis and show it to the group.",
+        "Record yourself saying a tongue twister.",
+        "Take a photo from a funny angle.",
+        "Send a friend three completely random emojis.",
+        "Set a silly alarm name for later.",
+        "Record a 10-second voice note pretending to be a news reporter.",
+        "Send someone you know a picture of your shoe with no explanation.",
+        "Make your phone's calculator display a funny number.",
+        "Take a picture of the nearest object and pretend it's famous.",
+        "Send a friend a harmless dad joke.",
+        "Record yourself saying your name in three different voices."
+    ],
+
+    medium: [
+        "Call a friend you know and ask them what their favorite fruit is.",
+        "Call someone you know and seriously ask, 'Do you believe penguins have personalities?'",
+        "Send a friend 'We need to discuss something important...' and then ask what they ate today.",
+        "Send someone you know a message made entirely of emojis.",
+        "Record a 20-second fake news report using your phone camera.",
+        "Send a friend a photo of a random object and ask them to guess what it is.",
+        "Call a friend and ask them to give you a random word.",
+        "Use that random word to make up a 10-second story and send it as a voice note.",
+        "Take a funny selfie and give it a dramatic movie title.",
+        "Send a friend a voice note pretending you're a robot.",
+        "Call someone you know and ask them to choose a number from 1 to 10.",
+        "Take a picture of something ordinary and edit it with a silly caption.",
+        "Send a friend a message containing exactly five emojis and no words.",
+        "Record a dramatic voice note about losing an imaginary treasure.",
+        "Call a friend and ask them to name an animal; imitate that animal.",
+        "Send someone you know a harmless 'breaking news' message about something silly.",
+        "Make a 15-second video pretending you're a famous influencer reviewing water.",
+        "Send a friend a photo of your hand and ask them to rate your 'hand model career'.",
+        "Call someone you know and ask them to give you a silly challenge.",
+        "Record yourself saying a normal sentence in three completely different voices."
+    ],
+
+    hard: [
+        "Call a friend you know and ask them, very seriously, what their favorite dinosaur is.",
+        "Call someone you know and pretend you're hosting a radio show for 30 seconds.",
+        "Send a friend a completely harmless message using only emojis and let them guess what you mean.",
+        "Make a 30-second fake advertisement for a random object using your phone camera.",
+        "Call a friend and ask them to give you three random words; make a story using all three.",
+        "Send a friend a voice note pretending you're reporting from the Moon.",
+        "Create a 30-second movie trailer about your day using your phone.",
+        "Call someone you know and ask them to choose between two ridiculous options.",
+        "Send a friend a photo of an ordinary object with the caption 'We need to talk.'",
+        "Make a dramatic voice recording about your phone battery being low.",
+        "Record a fake interview where you play both the interviewer and celebrity.",
+        "Call a friend and ask them to name a random object; immediately give it a dramatic backstory.",
+        "Create a funny photo collage using three harmless pictures.",
+        "Send a friend a voice note pretending to be an extremely serious weather reporter.",
+        "Make a 30-second video pretending your phone is your greatest enemy.",
+        "Call someone you know and ask them to give you a random character to act as.",
+        "Record yourself giving an extremely serious motivational speech about snacks.",
+        "Send a friend a picture of something nearby and invent a ridiculous conspiracy about it.",
+        "Create a fake news headline about something happening in the room and record yourself reporting it.",
+        "Make a 1-minute comedy video using only your phone."
+    ]
+
+},
+physical: {
+
+    easy: [
+        "Walk like a robot for 20 seconds.",
+        "Balance on one foot for 15 seconds.",
+        "Do your funniest dance for 20 seconds.",
+        "Walk across the room like you're on a runway.",
+        "Do 10 jumping jacks.",
+        "Spin around slowly 3 times and walk in a straight line.",
+        "Pretend you're a chicken for 20 seconds.",
+        "Walk backwards across the room carefully.",
+        "Do your best superhero pose for 15 seconds.",
+        "Pretend the floor is lava for 20 seconds.",
+        "March around the room like a soldier.",
+        "Do 5 silly poses in 15 seconds.",
+        "Walk like a penguin for 20 seconds.",
+        "Pretend you're walking through invisible wind.",
+        "Do a slow-motion walk across the room.",
+        "Stand completely still like a statue for 30 seconds.",
+        "Pretend you're a dinosaur for 20 seconds.",
+        "Do your funniest victory celebration.",
+        "Walk like a crab for 15 seconds.",
+        "Make up your own silly dance move and perform it."
+    ],
+
+    medium: [
+        "Create a 20-second dance using three different moves.",
+        "Do a runway walk while striking three dramatic poses.",
+        "Pretend you're an athlete celebrating after winning a championship.",
+        "Do 15 jumping jacks.",
+        "Create a silly dance to an imaginary song.",
+        "Walk around the room like you're on the Moon.",
+        "Do a 30-second statue challenge without moving.",
+        "Pretend you're a ninja sneaking across the room.",
+        "Create three different superhero poses.",
+        "Do a funny dance while pretending you're underwater.",
+        "Walk like five different animals, one after another.",
+        "Pretend you're walking through a very strong wind.",
+        "Create a 30-second exercise routine using safe movements.",
+        "Do a dramatic slow-motion victory celebration.",
+        "Pretend you're a football commentator while doing a silly celebration.",
+        "Do 10 squats at a comfortable pace.",
+        "Create a dance move and teach it to another player.",
+        "Pretend you're climbing an invisible mountain.",
+        "Do a 20-second dance where every move is completely different.",
+        "Act out an imaginary sports final using only movements."
+    ],
+
+    hard: [
+        "Create a 1-minute dance using at least five different moves.",
+        "Perform a full superhero transformation using only movements.",
+        "Create a 30-second workout routine using safe movements and lead everyone.",
+        "Act out an entire imaginary sports victory using movements.",
+        "Create a dance where every 5 seconds you change your style.",
+        "Pretend you're competing in five imaginary Olympic events.",
+        "Create a 1-minute slow-motion action scene.",
+        "Perform a dance using only three repeated moves.",
+        "Create a funny exercise class and become the instructor for 1 minute.",
+        "Act out a dramatic chase scene without actually running.",
+        "Create a dance battle against an imaginary opponent.",
+        "Perform a 30-second mime routine without speaking.",
+        "Act out a superhero fighting an imaginary villain using only safe movements.",
+        "Create a 1-minute animal movement challenge using five different animals.",
+        "Perform a dramatic award-winning dance with a ridiculous ending.",
+        "Create a 45-second routine combining dancing, poses and funny movements.",
+        "Pretend you're a sports coach giving yourself instructions while acting them out.",
+        "Create a completely new dance and give it a funny name.",
+        "Perform a 1-minute imaginary music-video scene.",
+        "Create your own final boss dance and perform it for everyone."
+    ]
+
+}
+
+        }
+
+    },
+
+
+    family: {
+
+        truth: {
+funny: {
+
+    easy: [
+        "Who in the family is most likely to fall asleep during a movie?",
+        "What's the funniest thing you've seen a family member do?",
+        "Who in your family has the funniest laugh?",
+        "What's the funniest family nickname you've heard?",
+        "Who takes the longest to get ready?",
+        "What's the funniest thing that happened at a family gathering?",
+        "Who in your family tells the worst jokes?",
+        "What's the funniest thing someone in your family has said?",
+        "Who is most likely to forget where they put their phone?",
+        "What's the funniest family tradition you have?",
+        "Who in your family is most dramatic?",
+        "What's the funniest thing that happened during a family trip?",
+        "Who is most likely to start dancing for no reason?",
+        "What's the funniest food combination someone in your family likes?",
+        "Who in your family is the biggest foodie?",
+        "What's the funniest childhood memory you have with your family?",
+        "Who is most likely to laugh at the wrong moment?",
+        "What's the funniest excuse you've heard from a family member?",
+        "Who in your family would survive longest without their phone?",
+        "What's the funniest photo of your family you remember?"
+    ],
+
+    medium: [
+        "Who in your family would be the funniest actor?",
+        "Who is most likely to become famous for something completely random?",
+        "What's the funniest argument you've ever seen between family members?",
+        "Who in your family would be the worst teacher?",
+        "Who would be the funniest person to take on a road trip?",
+        "What's the funniest misunderstanding you've had with a family member?",
+        "Who in your family would accidentally become an internet meme?",
+        "What's the funniest thing someone has done while trying to look serious?",
+        "Who is most likely to eat the last piece of food and deny it?",
+        "Who in your family would be the worst secret agent?",
+        "What's the funniest thing you've overheard during a family conversation?",
+        "Who would be most likely to get lost even with a map?",
+        "What's the funniest family photo you've ever seen?",
+        "Who in your family would make the funniest comedian?",
+        "What's the funniest thing someone has done while half-asleep?",
+        "Who would be most likely to accidentally send a message to the wrong person?",
+        "What's the funniest excuse someone in your family has used?",
+        "Who in your family would be the funniest reality-show contestant?",
+        "What's the funniest thing that has happened during a family celebration?",
+        "Who is most likely to turn a small problem into a huge drama?"
+    ],
+
+    hard: [
+        "Who in your family would be the funniest person to live with on a deserted island?",
+        "What's the most ridiculous family argument you've ever witnessed?",
+        "Who would be most likely to become famous for doing something completely silly?",
+        "What's the funniest secret talent someone in your family has?",
+        "Who in your family would be the worst person to have as a roommate?",
+        "What's the funniest thing your family has ever done together?",
+        "Who would survive the longest in a zombie movie, and why?",
+        "What's the funniest family misunderstanding that you still remember?",
+        "Who in your family would accidentally become a celebrity?",
+        "What's the funniest thing someone has done to impress other people?",
+        "Who would be the funniest person to switch lives with for a day?",
+        "What's the most chaotic family trip you've ever had?",
+        "Who in your family would be the worst at keeping a straight face?",
+        "What's the funniest thing that has happened because someone misunderstood a question?",
+        "Who would make the funniest teacher?",
+        "What's the funniest family story you've heard more than once?",
+        "Who in your family would be most likely to start a completely unnecessary competition?",
+        "What's the funniest thing a family member has done in public?",
+        "Who would be the funniest person to have as a game-show partner?",
+        "What's one family moment that everyone still laughs about?"
+    ]
+
+},
+            personal: {
+
+    easy: [
+        "What's your favorite thing about your family?",
+        "Who in your family knows you the best?",
+        "What's one thing that always makes you happy?",
+        "What's your favorite family memory?",
+        "What's one hobby you really enjoy?",
+        "What's something you're proud of?",
+        "What's your favorite way to spend a weekend?",
+        "Who do you go to when you need advice?",
+        "What's one thing you want to learn?",
+        "What's your favorite family activity?",
+        "What's one goal you have for this year?",
+        "What's your favorite childhood memory?",
+        "What's one thing you wish you were better at?",
+        "What's something that always makes you laugh?",
+        "What's your favorite thing to do with your family?",
+        "What's one place you'd love to visit with your family?",
+        "What's something you're really good at?",
+        "What's one thing you appreciate about your family?",
+        "What's your favorite meal to have with your family?",
+        "What's one thing you're looking forward to?"
+    ],
+
+    medium: [
+        "What's one habit you'd like to change?",
+        "What's something you've learned about yourself recently?",
+        "What's one thing you wish your family understood better about you?",
+        "What's a decision you're really proud of making?",
+        "What's something you've always wanted to try?",
+        "What's one thing you would like to improve about yourself?",
+        "Who has influenced you the most in your family?",
+        "What's something you find difficult to talk about?",
+        "What's one goal you're seriously working toward?",
+        "What's something you wish you had more confidence in?",
+        "What's one mistake that taught you something important?",
+        "What's something you used to dislike but now enjoy?",
+        "What's one thing you would change about your daily routine?",
+        "What's a compliment you've never forgotten?",
+        "What's something you wish you could learn instantly?",
+        "What's one thing you want to accomplish before you grow up?",
+        "What's something you don't think people understand about you?",
+        "What's one quality you really value in other people?",
+        "What's something you've recently changed your opinion about?",
+        "What's one thing you want your family to always remember about you?"
+    ],
+
+    hard: [
+        "What's something about yourself that took you a long time to understand?",
+        "What's one fear you rarely talk about?",
+        "What's something you wish you had handled differently?",
+        "What's one lesson you learned the hard way?",
+        "What's something you're trying to improve about yourself?",
+        "What's one decision that changed you?",
+        "What's something you wish you could tell your younger self?",
+        "What's one thing you want to be remembered for?",
+        "What's something you find difficult but still keep trying to do?",
+        "What's one personal goal that really matters to you?",
+        "What's something you've learned from your family that you will always remember?",
+        "What's one thing you wish you were more confident about?",
+        "What's a moment that made you realize you'd grown up?",
+        "What's something you don't usually tell people about yourself?",
+        "What's one quality in yourself that you're proud of?",
+        "What's something you want to change about the way you handle problems?",
+        "What's one experience that taught you an important life lesson?",
+        "What's something you hope your future self will be proud of?",
+        "What's one thing you want to become better at before next year?",
+        "What's one piece of advice you'd give to your future self?"
+    ]
+
+},
+
+
+          deep: {
+
+    easy: [
+        "What does family mean to you?",
+        "What makes you feel loved?",
+        "What is one family memory you will always remember?",
+        "What is something you're grateful for?",
+        "Who has taught you the most important lesson in life?",
+        "What makes you feel truly happy?",
+        "What is one value that is very important to you?",
+        "What makes someone a good family member?",
+        "What is something you appreciate more as you get older?",
+        "What is one thing your family has taught you?",
+        "What does a perfect family day look like to you?",
+        "What is one thing you never want to take for granted?",
+        "What makes a house feel like home?",
+        "What is one thing that always brings your family together?",
+        "What is one quality you admire in your family?",
+        "What is something you hope never changes about your family?",
+        "What is one lesson you'll always remember from your childhood?",
+        "What makes a friendship or relationship meaningful?",
+        "What is something small that can make someone's day better?",
+        "What is one thing you're thankful for today?"
+    ],
+
+    medium: [
+        "What is one lesson your family taught you that you will carry forever?",
+        "What does success mean to you personally?",
+        "What kind of person do you want to become?",
+        "What is something you have learned from a mistake?",
+        "What is one quality you want to develop in yourself?",
+        "What do you think makes people truly happy?",
+        "What is something you wish people understood about you?",
+        "What is one thing you would like to change in the world?",
+        "What makes someone a good role model?",
+        "What is one decision that taught you something important?",
+        "What is something you value more than money?",
+        "What do you think makes a family strong?",
+        "What is one thing you want to accomplish in your life?",
+        "What is something you would like to be better at emotionally?",
+        "What is one piece of advice that has stayed with you?",
+        "What do you think is more important: being successful or being happy?",
+        "What is one thing you hope your family always remembers about you?",
+        "What makes you feel understood?",
+        "What is something you've learned from someone younger than you?",
+        "What is one thing you think every person should learn in life?"
+    ],
+
+    hard: [
+        "What is one life lesson you wish everyone could learn early?",
+        "What do you think makes a person truly strong?",
+        "What is something you've changed your mind about as you've grown?",
+        "What does being a good person mean to you?",
+        "What is one thing you want your future self to remember?",
+        "What is something you believe is more important than success?",
+        "What kind of legacy would you like to leave behind?",
+        "What is one difficult experience that taught you something valuable?",
+        "What do you think people misunderstand about happiness?",
+        "What is one value you would never want to give up?",
+        "What does forgiveness mean to you?",
+        "What do you think makes a relationship last?",
+        "What is one thing you would tell your younger self?",
+        "What is something you hope to understand better as you grow older?",
+        "What do you think matters most when life gets difficult?",
+        "What is one lesson you learned from someone in your family?",
+        "What is something you want to be remembered for?",
+        "What do you think makes someone trustworthy?",
+        "What is one change you would make to make the world kinder?",
+        "What is one thing you hope your future family will learn from you?"
+    ]
+
+},
+
+           embarrassing: {
+
+    easy: [
+        "Have you ever called a family member by the wrong name?",
+        "Have you ever waved at someone who wasn't waving at you?",
+        "Have you ever tripped in front of your family?",
+        "Have you ever said something embarrassing without realizing everyone heard?",
+        "Have you ever forgotten someone's birthday?",
+        "Have you ever laughed at the wrong moment?",
+        "Have you ever walked into the wrong room thinking it was somewhere else?",
+        "Have you ever worn something inside out without noticing?",
+        "Have you ever forgotten why you walked into a room?",
+        "Have you ever accidentally sent a message to the wrong person?",
+        "Have you ever been caught talking to yourself?",
+        "Have you ever forgotten someone's name right after meeting them?",
+        "Have you ever fallen asleep during a family movie?",
+        "Have you ever danced when you thought nobody was watching?",
+        "Have you ever made a silly mistake in front of your relatives?",
+        "Have you ever laughed so hard that you couldn't explain why?",
+        "Have you ever accidentally interrupted an important conversation?",
+        "Have you ever forgotten something your family reminded you about?",
+        "Have you ever said 'you too' when it made absolutely no sense?",
+        "Have you ever gotten confused about what day it was?"
+    ],
+
+    medium: [
+        "What's your most embarrassing family gathering moment?",
+        "What's the funniest mistake you've made in front of your relatives?",
+        "Have you ever embarrassed yourself while trying to impress someone?",
+        "What's the most awkward thing you've said during a family conversation?",
+        "Have you ever confidently said something that turned out to be completely wrong?",
+        "What's the most embarrassing thing you've done at a family celebration?",
+        "Have you ever forgotten someone's name and had to avoid saying it?",
+        "What's the funniest time you misunderstood what someone in your family said?",
+        "Have you ever accidentally revealed something you weren't supposed to?",
+        "What's the most awkward photo of yourself your family has?",
+        "Have you ever been caught doing something silly when you thought nobody was watching?",
+        "What's the most embarrassing school story your family knows about?",
+        "Have you ever answered a question completely wrong with confidence?",
+        "What's the most awkward conversation you've had with a relative?",
+        "Have you ever made a joke that nobody understood?",
+        "What's the funniest embarrassing thing that happened on a family trip?",
+        "Have you ever forgotten something important while everyone was waiting for you?",
+        "What's the most embarrassing nickname you've ever had?",
+        "Have you ever tried to act cool and completely failed?",
+        "What's one embarrassing moment your family still reminds you about?"
+    ],
+
+    hard: [
+        "What's an embarrassing moment you still remember clearly?",
+        "What's the most awkward misunderstanding you've had with a relative?",
+        "What's the most embarrassing thing you've done in front of your entire family?",
+        "Have you ever tried to hide a mistake but made it even more obvious?",
+        "What's the most embarrassing photo of yourself that someone in your family has?",
+        "What's the most awkward thing you've ever said without thinking?",
+        "Have you ever accidentally embarrassed another family member?",
+        "What's the funniest time you completely misunderstood a situation?",
+        "What's an embarrassing moment that you can laugh about now?",
+        "Have you ever confidently given someone the wrong information?",
+        "What's the most awkward family conversation you've ever been part of?",
+        "Have you ever accidentally said something you immediately wished you could take back?",
+        "What's the most embarrassing thing you've done while trying to look confident?",
+        "Have you ever been caught practicing something when nobody was supposed to see?",
+        "What's the funniest embarrassing story from your childhood?",
+        "Have you ever made a huge deal about something and then realized you were completely wrong?",
+        "What's the most awkward moment you've had during a family trip?",
+        "Have you ever forgotten something important at the worst possible time?",
+        "What's one embarrassing habit your family has caught you doing?",
+        "What's the most embarrassing family moment that everyone still laughs about?"
+    ]
+
+},
+        phone: {
+
+    easy: [
+        "What's the app you use the most?",
+        "What's your most-used emoji?",
+        "What's your favorite thing to do on your phone?",
+        "What's your favorite game on your phone?",
+        "What's the funniest emoji combination you use?",
+        "What's the last photo you took?",
+        "What's your favorite phone wallpaper?",
+        "What's the app you could never delete?",
+        "What's the funniest autocorrect mistake you've had?",
+        "What's your favorite social media app?",
+        "What's the most-used app on your phone right now?",
+        "What's your favorite phone feature?",
+        "What's the funniest sticker you have?",
+        "What's the longest you've gone without checking your phone?",
+        "What's your favorite camera effect?",
+        "What's the weirdest harmless thing you've searched online?",
+        "What's your favorite thing to watch on your phone?",
+        "What's the first app you usually open?",
+        "What's your favorite emoji?",
+        "What's one phone habit you have?"
+    ],
+
+    medium: [
+        "What's the funniest message you've received from a family member?",
+        "What's the funniest autocorrect you've ever had while texting?",
+        "What's the strangest harmless search you've made recently?",
+        "What's the funniest photo currently in your gallery?",
+        "What's the most random screenshot in your phone?",
+        "What's the funniest family group-chat moment you remember?",
+        "What's the longest voice message you've ever sent?",
+        "What's the funniest nickname someone has saved you as?",
+        "What's the most unusual app you have installed?",
+        "What's the funniest notification you've received?",
+        "What's the most embarrassing typo you've sent?",
+        "What's the funniest photo you've taken by accident?",
+        "What's the most random thing you've screenshotted?",
+        "What's the funniest message you've accidentally sent?",
+        "What's the most-used word in your messages?",
+        "What's the funniest family meme you've received?",
+        "What's the strangest harmless thing you've Googled?",
+        "What's the funniest voice note you've ever recorded?",
+        "What's the most random picture in your gallery?",
+        "What's one phone habit you'd like to change?"
+    ],
+
+    hard: [
+        "What's the funniest family group-chat message you've ever received?",
+        "What's the most embarrassing harmless typo you've sent to a family member?",
+        "What's the funniest picture you've accidentally taken?",
+        "What's the strangest harmless search you've ever made?",
+        "What's the most random screenshot you've kept?",
+        "What's the funniest notification you've ever received?",
+        "What's the funniest autocorrect disaster you've had?",
+        "What's the most ridiculous nickname someone has saved you as?",
+        "What's the funniest voice message you've ever sent?",
+        "What's the most random thing you've saved on your phone?",
+        "What's the funniest family meme you've received?",
+        "What's the most unusual app you've ever downloaded?",
+        "What's the funniest photo someone in your family has sent you?",
+        "What's the longest conversation you've had over text?",
+        "What's the funniest misunderstanding caused by a text message?",
+        "What's the most random photo in your gallery that you still have?",
+        "What's the funniest thing you've accidentally searched for?",
+        "What's one phone habit you think your family finds funny?",
+        "What's the funniest message you've received from a relative?",
+        "What's the funniest phone-related thing that's happened to you?"
+    ]
+
+}    
+
+        },
+
+
+        dare: {
+
+           funny: {
+
+    easy: [
+        "Make your funniest face for 10 seconds.",
+        "Talk like a robot for 20 seconds.",
+        "Pretend you're a chicken for 20 seconds.",
+        "Walk like a penguin for 20 seconds.",
+        "Tell a silly joke in your most serious voice.",
+        "Pretend to be a sleepy teacher for 20 seconds.",
+        "Do your funniest dance for 15 seconds.",
+        "Talk like a news reporter for 20 seconds.",
+        "Pretend you're a famous chef describing a glass of water.",
+        "Walk around like a confused tourist for 20 seconds.",
+        "Pretend you're a cat asking for food.",
+        "Make three completely ridiculous facial expressions.",
+        "Pretend the floor is made of jelly for 20 seconds.",
+        "Sing a made-up song about someone in the room.",
+        "Pretend you're a very dramatic weather reporter.",
+        "Talk without using the letter 'E' for 20 seconds.",
+        "Pretend you're an angry cartoon character.",
+        "Walk like a dinosaur for 20 seconds.",
+        "Give an ordinary object a dramatic introduction.",
+        "Pretend you're a superhero who has forgotten their powers."
+    ],
+
+    medium: [
+        "Pretend you're hosting a TV show about your family for 30 seconds.",
+        "Give a dramatic speech about why snacks are important.",
+        "Act like a celebrity arriving at an imaginary award show.",
+        "Pretend you're a sports commentator describing someone drinking water.",
+        "Make up a ridiculous advertisement for a household object.",
+        "Pretend you're a teacher explaining something completely silly.",
+        "Have a conversation with an imaginary person for 30 seconds.",
+        "Pretend you're a detective investigating who ate the last snack.",
+        "Create a funny dance and give it a name.",
+        "Pretend you're a news reporter covering a very boring event.",
+        "Act like you're trying to sell an ordinary spoon for a million dollars.",
+        "Pretend you're a dramatic movie villain who lost their favorite snack.",
+        "Give a motivational speech to a random object.",
+        "Pretend you're a tour guide showing everyone around the room.",
+        "Act like a robot whose battery is almost empty.",
+        "Pretend you're auditioning for the world's strangest talent show.",
+        "Create a funny character and introduce yourself as them.",
+        "Pretend you're a chef explaining how to make an imaginary dish.",
+        "Act out a dramatic scene about losing a sock.",
+        "Pretend you're interviewing another player on live television."
+    ],
+
+    hard: [
+        "Create a 1-minute comedy performance using a random object.",
+        "Pretend you're hosting a full TV episode about your family.",
+        "Create a ridiculous commercial for something in the room.",
+        "Act out a dramatic movie scene about finding a missing snack.",
+        "Create a funny character and stay in character for 1 minute.",
+        "Pretend you're giving a serious award ceremony for household objects.",
+        "Create a fake news report about something completely ordinary.",
+        "Perform a dramatic song about your favorite food.",
+        "Pretend you're a game-show host and interview another player.",
+        "Create a 1-minute stand-up comedy routine about everyday life.",
+        "Act out a superhero movie where your superpower is completely useless.",
+        "Create a ridiculous story and act out all the characters yourself.",
+        "Pretend you're a famous chef making a cooking show with imaginary ingredients.",
+        "Create a funny family documentary and narrate it for 1 minute.",
+        "Act out a dramatic argument between two imaginary objects.",
+        "Pretend you're accepting an award for the most ridiculous achievement.",
+        "Create a 1-minute comedy scene using three random objects.",
+        "Pretend you're a reporter interviewing people about a completely silly topic.",
+        "Create your own imaginary TV commercial and perform it.",
+        "Perform a dramatic final scene from a completely imaginary movie."
+    ]
+
+},
+
+        acting: {
+
+    easy: [
+        "Act like a sleepy teacher for 20 seconds.",
+        "Pretend you're a robot whose battery is running low.",
+        "Act like a cat that wants food.",
+        "Pretend you're a news reporter reporting from the living room.",
+        "Act like a superhero who has forgotten their powers.",
+        "Pretend you're a chef explaining how to cook an imaginary dish.",
+        "Act like a very confused tourist.",
+        "Pretend you're a detective searching for a missing object.",
+        "Act like you're receiving a very important phone call.",
+        "Pretend you're a famous singer giving an interview.",
+        "Act like a dog that has just seen something surprising.",
+        "Pretend you're a teacher whose students won't listen.",
+        "Act like you're walking on the moon.",
+        "Pretend you're a weather reporter during the strangest weather ever.",
+        "Act like a character from a cartoon.",
+        "Pretend you're a shopkeeper selling a completely useless product.",
+        "Act like you're stuck in slow motion.",
+        "Pretend you're a sports commentator describing someone walking.",
+        "Act like a movie villain explaining your silly plan.",
+        "Pretend you're a magician whose magic keeps going wrong."
+    ],
+
+    medium: [
+        "Act out a dramatic scene about losing your favorite snack.",
+        "Pretend you're hosting a television show about your family.",
+        "Act like a detective solving the mystery of a missing spoon.",
+        "Pretend you're a celebrity being interviewed about your imaginary career.",
+        "Act like a chef whose restaurant has run out of food.",
+        "Pretend you're a superhero trying to save a sandwich.",
+        "Act out a scene where two people argue over the last cookie.",
+        "Pretend you're a news reporter covering a very boring event.",
+        "Act like a teacher trying to control the funniest classroom ever.",
+        "Pretend you're a tour guide showing everyone around the room.",
+        "Act like a dramatic movie character discovering that the TV remote is missing.",
+        "Pretend you're auditioning for a completely ridiculous movie.",
+        "Act like a game-show host interviewing another player.",
+        "Pretend you're a detective questioning an imaginary suspect.",
+        "Act like a famous actor accepting an award for something silly.",
+        "Pretend you're a chef reviewing your own imaginary restaurant.",
+        "Act like a robot trying to understand human emotions.",
+        "Pretend you're a reporter interviewing an imaginary celebrity.",
+        "Act out a scene where your imaginary pet becomes famous.",
+        "Pretend you're a superhero whose only power is making people laugh."
+    ],
+
+    hard: [
+        "Create and perform a 1-minute dramatic scene using a random object.",
+        "Act out a complete movie scene where the main character loses their phone.",
+        "Create three characters and act out a conversation between all of them.",
+        "Pretend you're the main character in a comedy movie and perform a dramatic scene.",
+        "Act out a fake award ceremony where you are both the host and winner.",
+        "Create a 1-minute news report about something completely ordinary.",
+        "Act out a superhero movie where your superpower is completely useless.",
+        "Create a dramatic scene about someone trying to find a missing sock.",
+        "Pretend you're directing a movie and act out a scene with yourself.",
+        "Create a funny detective story and act out every character.",
+        "Act like you're starring in a cooking show where everything goes wrong.",
+        "Create a fake reality show and perform a scene from it.",
+        "Act out a dramatic argument between two imaginary household objects.",
+        "Pretend you're a famous actor performing your biggest movie scene.",
+        "Create a 1-minute comedy scene involving three random objects.",
+        "Act out a dramatic scene without using any words.",
+        "Pretend you're hosting a talent show and perform as both host and contestant.",
+        "Create an imaginary character and stay in character for 1 minute.",
+        "Act out a scene where an ordinary family dinner becomes a completely ridiculous adventure.",
+        "Create and perform the final scene of an imaginary comedy movie."
+    ]
+
+},
+
+           creative: {
+
+    easy: [
+        "Draw a family member using only 5 lines.",
+        "Give a random object a funny name.",
+        "Make up a superhero and give them a silly power.",
+        "Create a new emoji using your facial expression.",
+        "Make up a 10-second song about your favorite food.",
+        "Draw something with your non-dominant hand.",
+        "Invent a new holiday and explain how people celebrate it.",
+        "Create a funny slogan for an ordinary object.",
+        "Make up a new word and explain what it means.",
+        "Draw an imaginary animal.",
+        "Create a superhero name for yourself.",
+        "Make up a funny family rule.",
+        "Invent a new flavor of ice cream.",
+        "Create a short poem about something in the room.",
+        "Design an imaginary restaurant and name it.",
+        "Make up a funny nickname for a household object.",
+        "Invent a new sport and explain one rule.",
+        "Draw your dream house in 30 seconds.",
+        "Create a silly advertisement for a spoon.",
+        "Make up a character and give them three personality traits."
+    ],
+
+    medium: [
+        "Create a 30-second story using three objects around you.",
+        "Invent a new family game and explain the rules.",
+        "Make up an advertisement for something completely ordinary.",
+        "Create a superhero whose power is completely useless.",
+        "Write a tiny poem about the person sitting closest to you.",
+        "Invent a new restaurant and create three items for its menu.",
+        "Create a fictional country and give it a name and one unusual law.",
+        "Make up a story where a spoon is the main character.",
+        "Design a new school subject and explain what students learn.",
+        "Create a new festival and explain how people celebrate it.",
+        "Invent a new app and explain what it does.",
+        "Create a funny character using three random objects as inspiration.",
+        "Make up a story beginning with: 'I opened the door and...' ",
+        "Create a new board game and explain how to win.",
+        "Invent a strange but harmless invention and explain its purpose.",
+        "Create a fictional superhero team and give each member a power.",
+        "Make up a commercial for an imaginary product.",
+        "Create a short story using five random words chosen by the group.",
+        "Design an imaginary amusement park and name three rides.",
+        "Invent a new type of pet and describe what it eats."
+    ],
+
+    hard: [
+        "Create and perform a 1-minute advertisement for a random household object.",
+        "Write and perform a short comedy story using five random objects.",
+        "Invent an entire fictional world and explain its rules.",
+        "Create a new game, explain the rules, and play one round with everyone.",
+        "Make up a 1-minute song about your family.",
+        "Create a fictional movie, including its title, characters, and plot.",
+        "Invent a superhero team and act out their first mission.",
+        "Create a 1-minute story where every player becomes a character.",
+        "Design an imaginary restaurant, including its name, menu, and advertisement.",
+        "Invent a completely new sport and demonstrate how it works.",
+        "Create a fictional TV show and perform its opening scene.",
+        "Make up a story where three completely unrelated objects become friends.",
+        "Create an imaginary invention that solves a silly everyday problem.",
+        "Design a new festival and create its traditions, food, and slogan.",
+        "Create a fictional school and invent five unusual subjects.",
+        "Make up a comedy movie and act out its funniest scene.",
+        "Create a new board game and explain its rules in one minute.",
+        "Invent a fictional country and create its flag, name, and national tradition.",
+        "Create a 1-minute story using three random words chosen by the group.",
+        "Create your own imaginary universe and explain what makes it different."
+    ]
+
+
+            },
+
+            phone: {
+
+    easy: [
+        "Take a funny selfie using a harmless camera effect.",
+        "Take a picture of something red nearby.",
+        "Type a sentence using only emojis.",
+        "Set your wallpaper to a silly picture for 5 minutes.",
+        "Take a photo of the funniest object in the room.",
+        "Make a 10-second video doing your funniest dance.",
+        "Take a picture from a funny angle.",
+        "Record yourself saying a tongue twister.",
+        "Take a selfie making your most dramatic expression.",
+        "Find an emoji that matches every person playing.",
+        "Take a picture of something that looks like a face.",
+        "Record a 10-second fake weather report.",
+        "Take a picture of your favorite harmless object.",
+        "Make a 10-second video pretending to be a news reporter.",
+        "Send yourself a message containing only emojis.",
+        "Take a photo of something tiny and make it look huge.",
+        "Record yourself saying 'hello' in three funny voices.",
+        "Take a picture of your shoes from a funny angle.",
+        "Find the weirdest harmless emoji on your keyboard.",
+        "Make a 10-second video pretending your phone is interviewing you."
+    ],
+
+    medium: [
+        "Make a 20-second fake advertisement for an object nearby.",
+        "Record a dramatic voice-over for a completely ordinary object.",
+        "Take a funny photo and give it a ridiculous caption.",
+        "Make a 15-second video pretending to be a celebrity chef.",
+        "Create a photo where an object looks like it's flying.",
+        "Record a fake breaking-news report about something in the room.",
+        "Take three funny photos of the same object.",
+        "Make a short video pretending you're stuck in slow motion.",
+        "Create a silly emoji-only sentence and let everyone guess it.",
+        "Take a creative photo using only objects around you.",
+        "Record yourself giving a motivational speech to your phone.",
+        "Make a 20-second video acting like a confused tourist.",
+        "Take a photo that makes a normal object look mysterious.",
+        "Record a funny introduction for an imaginary TV show.",
+        "Make a short video using three different harmless camera effects.",
+        "Take a picture of an object and invent a funny backstory for it.",
+        "Record yourself pretending to interview a household object.",
+        "Make a 20-second video pretending you're a game-show host.",
+        "Create a funny phone wallpaper using a photo you take yourself.",
+        "Record a dramatic trailer for the most boring object in the room."
+    ],
+
+    hard: [
+        "Create a 30-second comedy video using one harmless camera effect.",
+        "Make a 1-minute fake news report about your room.",
+        "Create a funny advertisement for a random household object.",
+        "Make a short movie trailer about finding a missing object.",
+        "Record a 30-second cooking show using imaginary ingredients.",
+        "Create a mini documentary about an ordinary object.",
+        "Make a 30-second superhero video using a harmless camera effect.",
+        "Create a funny interview between yourself and an imaginary character.",
+        "Make a 1-minute game-show introduction and host one round.",
+        "Create a short comedy video using three objects around you.",
+        "Make a dramatic movie trailer about losing the TV remote.",
+        "Record yourself narrating an ordinary activity like it's an action movie.",
+        "Create a 30-second fictional advertisement and perform it.",
+        "Make a short silent movie and act out the entire story.",
+        "Create a funny 'day in my life' video lasting 30 seconds.",
+        "Make a mini mystery video about a missing harmless object.",
+        "Create a 1-minute comedy scene using only your phone camera.",
+        "Record a dramatic documentary about someone's favorite snack.",
+        "Create a fake movie poster using a photo you take yourself.",
+        "Make a 1-minute phone-camera comedy show with yourself as the host."
+    ]
+
+},
+
+           physical: {
+
+    easy: [
+        "Walk like a robot for 20 seconds.",
+        "Balance on one foot for 10 seconds.",
+        "Do 5 jumping jacks.",
+        "Walk like a penguin for 20 seconds.",
+        "Do your funniest dance for 15 seconds.",
+        "Spin around once and strike a funny pose.",
+        "Walk across the room like you're on a runway.",
+        "Pretend to be a dinosaur for 20 seconds.",
+        "Do 5 silly poses in a row.",
+        "Walk backwards for 10 seconds.",
+        "Pretend the floor is lava for 15 seconds.",
+        "Do a slow-motion walk across the room.",
+        "March in place like a soldier for 20 seconds.",
+        "Do your best superhero pose.",
+        "Hop gently in place 5 times.",
+        "Walk like a crab for 15 seconds.",
+        "Freeze in a funny pose for 15 seconds.",
+        "Do a silly victory dance.",
+        "Pretend you're walking through strong wind.",
+        "Do your best impression of a chicken walking."
+    ],
+
+    medium: [
+        "Create a funny dance using 3 different moves.",
+        "Walk across the room like you're on a fashion runway.",
+        "Do a 30-second robot dance.",
+        "Act like you're stuck in slow motion for 20 seconds.",
+        "Create 5 different superhero poses.",
+        "Do a funny dance without moving your feet.",
+        "Pretend you're climbing an invisible mountain.",
+        "Walk like three different animals chosen by the group.",
+        "Create a 20-second dance using only arm movements.",
+        "Do a dramatic slow-motion entrance into the room.",
+        "Pretend you're swimming through an imaginary ocean.",
+        "Make up a silly exercise and demonstrate it.",
+        "Do a 30-second freeze-dance routine.",
+        "Walk around the room like a famous celebrity.",
+        "Create a funny marching routine.",
+        "Pretend you're walking on the moon for 30 seconds.",
+        "Do three different silly walks.",
+        "Create a short dance with a family member.",
+        "Pretend you're dodging invisible objects.",
+        "Perform a 30-second comedy dance."
+    ],
+
+    hard: [
+        "Create and perform a 1-minute dance using 5 different moves.",
+        "Create a funny workout routine and demonstrate it for 30 seconds.",
+        "Perform a 1-minute slow-motion walk with dramatic poses.",
+        "Create a dance where every move represents a different animal.",
+        "Make up a silly exercise class and become the instructor for 1 minute.",
+        "Perform a 1-minute robot dance.",
+        "Create a short dance routine with another player.",
+        "Do a 1-minute runway performance with three different walks.",
+        "Create a funny movement routine using three imaginary objects.",
+        "Perform a 1-minute superhero training session.",
+        "Create a dance where someone chooses your next move.",
+        "Perform a 1-minute animal-imitation routine.",
+        "Create a dramatic entrance, pose, and exit.",
+        "Make up a funny dance and teach it to another player.",
+        "Perform a 1-minute freeze-dance challenge.",
+        "Create a short physical comedy scene without speaking.",
+        "Perform three different styles of walking chosen by the group.",
+        "Create a 1-minute imaginary sports commentary while doing simple movements.",
+        "Make up a silly warm-up routine and lead everyone for 30 seconds.",
+        "Create and perform your own signature victory dance."
+    ]
+
+}
+
+        }
+
+    }
+
+};
+
+
+/* =========================
+   GAME FUNCTIONS
+========================= */
+
+function choosePlayers(type) {
+
+    playerType = type;
+
+    document.getElementById("playerType").style.display = "none";
+    document.getElementById("choice").style.display = "flex";
+}
+
+
+function chooseMode(mode) {
+
+    gameMode = mode;
+
+    document.getElementById("choice").style.display = "none";
+
+    if (mode === "truth") {
+        document.getElementById("truthCategories").style.display = "grid";
+    } 
+    else {
+        document.getElementById("dareCategories").style.display = "grid";
+    }
+}
+
+
+function chooseCategory(selectedCategory) {
+
+    category = selectedCategory;
+
+    document.getElementById("truthCategories").style.display = "none";
+    document.getElementById("dareCategories").style.display = "none";
+
+    document.getElementById("difficulty").style.display = "flex";
+}
+
+
+function chooseDifficulty(level) {
+
+    difficulty = level;
+
+    const selectedQuestions =
+        questions[playerType][gameMode][category][difficulty];
+
+    const randomIndex =
+        Math.floor(Math.random() * selectedQuestions.length);
+
+    document.getElementById("question").textContent =
+        selectedQuestions[randomIndex];
+
+    document.getElementById("difficulty").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+}
+
+
+function playAgain() {
+
+    document.getElementById("result").style.display = "none";
+
+    document.getElementById("choice").style.display = "flex";
+
+    document.getElementById("truthCategories").style.display = "none";
+
+    document.getElementById("dareCategories").style.display = "none";
+
+    document.getElementById("difficulty").style.display = "none";
+
+    document.getElementById("question").textContent = "";
+}
+
+</script>
+
+</body>
+
+</html>
